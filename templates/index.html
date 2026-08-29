@@ -1,38 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="cyber-indigo">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Re:Link - Your Digital Memory Vault</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>Re:Link — Your Intelligent Digital Memory Sanctuary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        /* ==========================================================================
+           THEME DEFINITIONS & DESIGN SYSTEM
+           ========================================================================== */
         :root {
-            --primary: #6C63FF;
-            --primary-light: #8A84FF;
-            --primary-dark: #5A52E0;
-            --secondary: #FF6584;
-            --secondary-light: #FF85A1;
-            --accent: #00D4AA;
-            --accent-light: #00F5B8;
-            --dark: #1A1D2E;
-            --darker: #0F111A;
-            --light: #F7F7FF;
-            --gray: #2A2D43;
-            --gray-light: #E5E5E5;
-            --success: #00C896;
-            --warning: #FFB800;
-            --danger: #FF4757;
-            --shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.25);
-            --gradient-primary: linear-gradient(135deg, #6C63FF 0%, #8A84FF 100%);
-            --gradient-secondary: linear-gradient(135deg, #FF6584 0%, #FF85A1 100%);
-            --gradient-accent: linear-gradient(135deg, #00D4AA 0%, #00F5B8 100%);
-            --gradient-dark: linear-gradient(135deg, #1A1D2E 0%, #2A2D43 100%);
-            --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            /* Cyber Indigo (Default) */
+            --bg-base: #090d16;
+            --bg-surface: #0f172a;
+            --bg-card: rgba(15, 23, 42, 0.75);
+            --bg-card-hover: rgba(30, 41, 59, 0.85);
+            --bg-glass: rgba(255, 255, 255, 0.04);
+            --border-glass: rgba(255, 255, 255, 0.09);
+            --border-focus: rgba(99, 102, 241, 0.5);
+            
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --primary-glow: rgba(99, 102, 241, 0.35);
+            
+            --accent: #06b6d4;
+            --accent-glow: rgba(6, 182, 212, 0.3);
+            --secondary: #ec4899;
+            --secondary-glow: rgba(236, 72, 153, 0.3);
+            
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-subtle: #64748b;
+            
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --gradient-accent: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            --gradient-warm: linear-gradient(135deg, #f43f5e 0%, #fb923c 100%);
+            --gradient-card: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+            
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --shadow-glow: 0 0 35px var(--primary-glow);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
+        [data-theme="aurora-emerald"] {
+            --bg-base: #051410;
+            --bg-surface: #0a231c;
+            --bg-card: rgba(10, 35, 28, 0.8);
+            --bg-card-hover: rgba(16, 50, 40, 0.9);
+            --border-glass: rgba(52, 211, 153, 0.15);
+            --primary: #10b981;
+            --primary-light: #34d399;
+            --primary-dark: #059669;
+            --primary-glow: rgba(16, 185, 129, 0.35);
+            --accent: #2dd4bf;
+            --secondary: #3b82f6;
+            --gradient-primary: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+        }
+
+        [data-theme="sunset-coral"] {
+            --bg-base: #140914;
+            --bg-surface: #220f22;
+            --bg-card: rgba(34, 15, 34, 0.8);
+            --bg-card-hover: rgba(50, 20, 50, 0.9);
+            --border-glass: rgba(244, 63, 94, 0.15);
+            --primary: #f43f5e;
+            --primary-light: #fb7185;
+            --primary-dark: #e11d48;
+            --primary-glow: rgba(244, 63, 94, 0.35);
+            --accent: #fb923c;
+            --secondary: #c084fc;
+            --gradient-primary: linear-gradient(135deg, #f43f5e 0%, #fb923c 100%);
+        }
+
+        [data-theme="obsidian-luxury"] {
+            --bg-base: #050507;
+            --bg-surface: #0f0f14;
+            --bg-card: rgba(18, 18, 24, 0.85);
+            --bg-card-hover: rgba(28, 28, 38, 0.95);
+            --border-glass: rgba(245, 158, 11, 0.15);
+            --primary: #f59e0b;
+            --primary-light: #fbbf24;
+            --primary-dark: #d97706;
+            --primary-glow: rgba(245, 158, 11, 0.35);
+            --accent: #e2e8f0;
+            --secondary: #d97706;
+            --gradient-primary: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        [data-theme="light-luxe"] {
+            --bg-base: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --bg-card-hover: rgba(255, 255, 255, 0.98);
+            --bg-glass: rgba(255, 255, 255, 0.6);
+            --border-glass: rgba(203, 213, 225, 0.8);
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --primary-dark: #3730a3;
+            --primary-glow: rgba(79, 70, 229, 0.2);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-subtle: #94a3b8;
+            --gradient-card: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.8) 100%);
+            --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.07);
+        }
+
+        /* ==========================================================================
+           BASE STYLES & RESET
+           ========================================================================== */
         * {
             margin: 0;
             padding: 0;
@@ -40,2056 +127,2393 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--darker);
-            color: var(--light);
-            line-height: 1.7;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
             overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
         }
 
-        /* Animated Background */
-        .background-animation {
+        h1, h2, h3, h4, h5, .brand-font {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Ambient Animated Glows */
+        .ambient-glow {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
+            pointer-events: none;
             z-index: -1;
-            opacity: 0.1;
+            overflow: hidden;
         }
 
-        .floating-shape {
+        .glow-orb {
             position: absolute;
             border-radius: 50%;
-            background: var(--gradient-primary);
-            filter: blur(60px);
-            animation: float 25s infinite linear;
+            filter: blur(100px);
+            opacity: 0.22;
+            animation: pulse-orb 18s infinite alternate ease-in-out;
         }
 
-        .shape-1 {
+        .orb-1 {
+            width: 550px;
+            height: 550px;
+            background: var(--primary);
+            top: -100px;
+            left: -100px;
+        }
+
+        .orb-2 {
+            width: 480px;
+            height: 480px;
+            background: var(--accent);
+            top: 45%;
+            right: -100px;
+            animation-delay: -6s;
+        }
+
+        .orb-3 {
             width: 400px;
             height: 400px;
-            top: 5%;
-            left: 5%;
-            animation-delay: 0s;
-        }
-
-        .shape-2 {
-            width: 300px;
-            height: 300px;
-            top: 70%;
-            right: 5%;
-            background: var(--gradient-secondary);
-            animation-delay: -8s;
-        }
-
-        .shape-3 {
-            width: 250px;
-            height: 250px;
-            bottom: 10%;
-            left: 15%;
-            background: var(--gradient-accent);
-            animation-delay: -15s;
-        }
-
-        .shape-4 {
-            width: 200px;
-            height: 200px;
-            top: 20%;
-            right: 20%;
-            background: var(--gradient-secondary);
+            background: var(--secondary);
+            bottom: -100px;
+            left: 20%;
             animation-delay: -12s;
         }
 
-        @keyframes float {
-            0%, 100% {
-                transform: translate(0, 0) rotate(0deg) scale(1);
-            }
-            25% {
-                transform: translate(80px, 60px) rotate(90deg) scale(1.1);
-            }
-            50% {
-                transform: translate(0, 120px) rotate(180deg) scale(1);
-            }
-            75% {
-                transform: translate(-80px, 60px) rotate(270deg) scale(1.1);
-            }
+        @keyframes pulse-orb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, 40px) scale(1.15); }
+            100% { transform: translate(-40px, 70px) scale(0.9); }
         }
 
-        /* Particle Animation */
-        .particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: var(--primary-light);
-            border-radius: 50%;
-            animation: particle-float 20s infinite linear;
-            opacity: 0.3;
-        }
-
-        @keyframes particle-float {
-            0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.3;
-            }
-            90% {
-                opacity: 0.3;
-            }
-            100% {
-                transform: translateY(-100px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        .container {
-            max-width: 1400px;
+        /* Container & Glass Panels */
+        .app-container {
+            max-width: 1440px;
             margin: 0 auto;
-            padding: 0 30px;
+            padding: 0 24px;
         }
 
-        /* Glass Morphism Effect */
-        .glass {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(25px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 24px;
-        }
-
-        .glass-dark {
-            background: rgba(15, 17, 26, 0.85);
-            backdrop-filter: blur(25px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 24px;
-        }
-
-        /* Header & Navigation */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 25px 0;
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
             transition: var(--transition);
         }
 
-        header.scrolled {
-            background: rgba(15, 17, 26, 0.98);
-            backdrop-filter: blur(25px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 18px 0;
-            box-shadow: var(--shadow);
+        /* ==========================================================================
+           HEADER & NAVIGATION
+           ========================================================================== */
+        header.main-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 13, 22, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 16px 0;
+            transition: var(--transition);
+        }
+
+        [data-theme="light-luxe"] header.main-header {
+            background: rgba(255, 255, 255, 0.85);
         }
 
         .navbar {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            gap: 24px;
         }
 
-        .logo {
+        .brand-logo {
             display: flex;
             align-items: center;
-            gap: 15px;
-            font-size: 2rem;
+            gap: 12px;
+            font-size: 1.5rem;
             font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .brand-logo .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .brand-logo span {
             background: var(--gradient-primary);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-decoration: none;
-        }
-
-        .logo i {
-            font-size: 2.5rem;
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
         }
 
         .nav-links {
             display: flex;
-            gap: 45px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--light);
-            font-weight: 600;
-            transition: var(--transition);
-            position: relative;
-            padding: 10px 0;
-            font-size: 1.05rem;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 3px;
-            background: var(--gradient-primary);
-            border-radius: 2px;
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
-            width: 100%;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--primary-light);
-            transform: translateY(-2px);
-        }
-
-        .user-actions {
-            display: flex;
-            gap: 18px;
             align-items: center;
+            gap: 8px;
+            list-style: none;
         }
 
+        .nav-item a {
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-item a:hover {
+            color: var(--text-main);
+            background: var(--bg-glass);
+        }
+
+        .nav-item a.active {
+            color: #ffffff;
+            background: var(--primary);
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        /* Buttons */
         .btn {
-            padding: 16px 32px;
-            border-radius: 16px;
-            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 20px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.92rem;
             cursor: pointer;
+            border: 1px solid transparent;
             transition: var(--transition);
-            border: none;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: var(--transition);
-        }
-
-        .btn:hover::before {
-            left: 100%;
+            font-family: inherit;
         }
 
         .btn-primary {
             background: var(--gradient-primary);
             color: white;
-            box-shadow: 0 12px 30px rgba(108, 99, 255, 0.4);
+            box-shadow: 0 4px 20px var(--primary-glow);
         }
 
         .btn-primary:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 45px rgba(108, 99, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px var(--primary-glow);
         }
 
         .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-            font-weight: 600;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
         }
 
         .btn-outline:hover {
-            background: var(--primary);
-            color: white;
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(108, 99, 255, 0.3);
-        }
-
-        .btn-accent {
-            background: var(--gradient-accent);
-            color: var(--darker);
-            font-weight: 800;
-            box-shadow: 0 12px 30px rgba(0, 212, 170, 0.4);
-        }
-
-        .btn-accent:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 45px rgba(0, 212, 170, 0.5);
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+            transform: translateY(-2px);
         }
 
         .btn-danger {
-            background: var(--danger);
-            color: white;
-            font-weight: 600;
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #f87171;
         }
 
         .btn-danger:hover {
-            background: #ff3742;
-            transform: translateY(-2px);
-        }
-
-        .mobile-menu {
-            display: none;
-            font-size: 1.6rem;
-            cursor: pointer;
-            color: var(--light);
-            transition: var(--transition);
-        }
-
-        .mobile-menu:hover {
-            color: var(--primary-light);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            padding: 140px 0 100px;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            max-width: 900px;
-            text-align: center;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero h1 {
-            font-size: 5rem;
-            font-weight: 900;
-            margin-bottom: 30px;
-            background: linear-gradient(135deg, #FFFFFF 0%, var(--primary-light) 50%, var(--accent-light) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: fadeInUp 1s ease;
-            line-height: 1.1;
-            text-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-
-        .hero p {
-            font-size: 1.5rem;
-            margin-bottom: 50px;
-            color: rgba(255, 255, 255, 0.85);
-            animation: fadeInUp 1s ease 0.2s both;
-            font-weight: 400;
-            line-height: 1.6;
-        }
-
-        .hero-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            animation: fadeInUp 1s ease 0.4s both;
-        }
-
-        .hero-buttons .btn {
-            padding: 20px 45px;
-            font-size: 1.2rem;
-            border-radius: 20px;
-        }
-
-        .hero-features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 35px;
-            margin-top: 100px;
-            animation: fadeInUp 1s ease 0.6s both;
-        }
-
-        .feature-card {
-            padding: 50px 35px;
-            text-align: center;
-            border-radius: 24px;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-            transition: var(--transition);
-        }
-
-        .feature-card:hover::before {
-            left: 100%;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-15px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .feature-icon {
-            width: 90px;
-            height: 90px;
-            margin: 0 auto 25px;
-            background: var(--gradient-primary);
-            border-radius: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-            color: white;
-            transition: var(--transition);
-        }
-
-        .feature-card:hover .feature-icon {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        .feature-card:nth-child(2) .feature-icon {
-            background: var(--gradient-secondary);
-        }
-
-        .feature-card:nth-child(3) .feature-icon {
-            background: var(--gradient-accent);
-        }
-
-        .feature-card h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: var(--light);
-        }
-
-        .feature-card p {
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 1.05rem;
-            line-height: 1.6;
-        }
-
-        /* Main Content */
-        .main-content {
-            display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 45px;
-            margin-bottom: 100px;
-        }
-
-        /* Sidebar */
-        .sidebar {
-            padding: 45px 35px;
-            position: sticky;
-            top: 140px;
-            height: fit-content;
-        }
-
-        .sidebar-menu {
-            list-style: none;
-        }
-
-        .sidebar-menu li {
-            margin-bottom: 10px;
-        }
-
-        .sidebar-menu a {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            text-decoration: none;
-            color: var(--light);
-            padding: 18px 24px;
-            border-radius: 16px;
-            transition: var(--transition);
-            font-weight: 600;
-            font-size: 1.05rem;
-        }
-
-        .sidebar-menu a:hover, .sidebar-menu a.active {
-            background: var(--gradient-primary);
-            color: white;
-            transform: translateX(12px);
-            box-shadow: 0 10px 25px rgba(108, 99, 255, 0.3);
-        }
-
-        .sidebar-menu i {
-            width: 24px;
-            text-align: center;
-            font-size: 1.2rem;
-        }
-
-        /* Content Area */
-        .content-area {
-            padding: 60px 50px;
-        }
-
-        .content-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 50px;
-        }
-
-        .content-header h2 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #FFFFFF 0%, var(--primary-light) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .search-bar {
-            display: flex;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            overflow: hidden;
-            width: 450px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            transition: var(--transition);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-        }
-
-        .search-bar:focus-within {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.25);
-            transform: translateY(-2px);
-        }
-
-        .search-bar input {
-            flex: 1;
-            border: none;
-            padding: 20px 25px;
-            background: transparent;
-            font-family: 'Poppins', sans-serif;
-            color: var(--light);
-            font-size: 1.05rem;
-            font-weight: 500;
-        }
-
-        .search-bar input::placeholder {
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        .search-bar input:focus {
-            outline: none;
-        }
-
-        .search-bar button {
-            background: var(--gradient-primary);
-            color: white;
-            border: none;
-            padding: 0 30px;
-            cursor: pointer;
-            transition: var(--transition);
-            font-size: 1.1rem;
-        }
-
-        .search-bar button:hover {
-            background: var(--primary-dark);
-        }
-
-        /* Gallery */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 35px;
-        }
-
-        .memory-card {
-            border-radius: 24px;
-            overflow: hidden;
-            transition: var(--transition);
-            cursor: pointer;
-            position: relative;
-            box-shadow: var(--shadow);
-        }
-
-        .memory-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 100%);
-            opacity: 0;
-            transition: var(--transition);
-            z-index: 1;
-        }
-
-        .memory-card:hover::before {
-            opacity: 1;
-        }
-
-        .memory-card:hover {
-            transform: translateY(-12px) scale(1.03);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .memory-media {
-            height: 260px;
-            background: var(--gray);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .memory-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-        }
-
-        .memory-card:hover .memory-media img {
-            transform: scale(1.15);
-        }
-
-        .memory-media i {
-            font-size: 4rem;
-            color: var(--primary);
-        }
-
-        .file-preview {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-size: cover;
-            background-position: center;
-        }
-
-        .memory-info {
-            padding: 30px 25px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .memory-title {
-            font-weight: 800;
-            margin-bottom: 12px;
-            font-size: 1.3rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            background: #ef4444;
             color: white;
         }
 
-        .memory-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 18px;
-            font-weight: 500;
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            border-radius: var(--radius-sm);
         }
 
-        .memory-tags {
+        .btn-icon {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border-radius: 50%;
+        }
+
+        /* User Profile Pill & Dropdown */
+        .user-profile-menu {
+            position: relative;
+        }
+
+        .user-pill {
             display: flex;
+            align-items: center;
             gap: 10px;
-            margin-top: 18px;
-            flex-wrap: wrap;
+            padding: 6px 14px 6px 6px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
         }
 
-        .tag {
+        .user-pill:hover {
+            border-color: var(--primary);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
             background: var(--gradient-primary);
             color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
         }
 
-        /* Upload Section */
-        .upload-section {
-            padding: 60px 50px;
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 230px;
+            padding: 8px;
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 1000;
+        }
+
+        .user-dropdown.show {
+            display: flex;
+            animation: fadeInDown 0.2s ease;
+        }
+
+        .dropdown-header {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-glass);
+            margin-bottom: 4px;
+        }
+
+        .dropdown-header p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .dropdown-header h5 {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            word-break: break-all;
+        }
+
+        .dropdown-item {
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-glass);
+            color: var(--text-main);
+        }
+
+        .dropdown-item.danger:hover {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        /* ==========================================================================
+           HERO SECTION
+           ========================================================================== */
+        .hero-section {
+            padding: 50px 0 35px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid var(--border-glass);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4.5vw, 3.4rem);
+            line-height: 1.15;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-main) 30%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 28px;
+        }
+
+        /* ==========================================================================
+           MAIN CONTENT LAYOUT (SIDEBAR + MAIN)
+           ========================================================================== */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 24px;
             margin-bottom: 60px;
         }
 
-        .upload-area {
-            border: 3px dashed var(--primary);
-            border-radius: 24px;
-            padding: 70px 50px;
-            text-align: center;
-            margin-bottom: 50px;
-            transition: var(--transition);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .upload-area::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(108, 99, 255, 0.15), transparent);
-            transition: var(--transition);
-        }
-
-        .upload-area:hover::before {
-            left: 100%;
-        }
-
-        .upload-area:hover {
-            border-color: var(--primary-light);
-            background: rgba(108, 99, 255, 0.08);
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .upload-area i {
-            font-size: 4.5rem;
-            color: var(--primary);
-            margin-bottom: 25px;
-        }
-
-        .upload-area p {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
-
-        .upload-area .small {
-            font-size: 1rem;
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        .upload-form {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 30px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 12px;
-            font-weight: 700;
-            color: var(--light);
-            font-size: 1.1rem;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 20px 25px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 16px;
-            font-family: 'Poppins', sans-serif;
-            transition: var(--transition);
-            color: var(--light);
-            font-size: 1.05rem;
-            font-weight: 500;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary);
-            background: rgba(255, 255, 255, 0.12);
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.25);
-            transform: translateY(-2px);
-        }
-
-        .form-full {
-            grid-column: 1 / -1;
-        }
-
-        /* Analytics */
-        .analytics {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 30px;
-            margin-bottom: 50px;
-        }
-
-        .stat-card {
-            padding: 40px 30px;
-            text-align: center;
-            border-radius: 24px;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--gradient-primary);
-            opacity: 0.1;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .stat-value {
-            font-size: 3.5rem;
-            font-weight: 900;
-            margin-bottom: 12px;
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .stat-label {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 1.05rem;
-            font-weight: 600;
-        }
-
-        /* Timeline */
-        .timeline {
-            position: relative;
-            padding-left: 50px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: var(--gradient-primary);
-            border-radius: 10px;
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 45px;
-            padding-left: 45px;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -58px;
-            top: 10px;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: var(--gradient-primary);
-            border: 5px solid var(--darker);
-            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.3);
-        }
-
-        .timeline-date {
-            font-weight: 800;
-            color: var(--primary-light);
-            margin-bottom: 10px;
-            font-size: 1.2rem;
-        }
-
-        .timeline-content h4 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--light);
-        }
-
-        .timeline-content p {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 1.05rem;
-            line-height: 1.6;
-        }
-
-        /* Auth Modal */
-        .auth-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(15, 17, 26, 0.98);
-            backdrop-filter: blur(25px);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .auth-content {
-            width: 90%;
-            max-width: 480px;
-            padding: 60px 50px;
-            position: relative;
-            animation: modalFadeIn 0.5s ease;
-        }
-
-        .auth-tabs {
-            display: flex;
-            margin-bottom: 35px;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
-        }
-
-        .auth-tab {
-            flex: 1;
-            padding: 18px;
-            text-align: center;
-            cursor: pointer;
-            transition: var(--transition);
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 1.1rem;
-        }
-
-        .auth-tab.active {
-            color: var(--primary-light);
-            border-bottom: 3px solid var(--primary);
-            margin-bottom: -2px;
-        }
-
-        .auth-form {
-            display: none;
-        }
-
-        .auth-form.active {
-            display: block;
-        }
-
-        .btn-full {
-            width: 100%;
-            margin-top: 25px;
-            padding: 20px;
-            font-size: 1.1rem;
-        }
-
-        /* Memory Detail Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(15, 17, 26, 0.98);
-            backdrop-filter: blur(25px);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-content {
-            width: 90%;
-            max-width: 1000px;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 60px 50px;
-            position: relative;
-            animation: modalFadeIn 0.5s ease;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 30px;
-            right: 30px;
-            font-size: 2rem;
-            cursor: pointer;
-            color: rgba(255, 255, 255, 0.6);
-            transition: var(--transition);
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            z-index: 10;
-        }
-
-        .close-modal:hover {
-            color: var(--danger);
-            background: rgba(255, 71, 87, 0.15);
-            transform: rotate(90deg);
-        }
-
-        .memory-detail {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-        }
-
-        .memory-detail-media {
-            height: 450px;
-            border-radius: 24px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .memory-detail-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .memory-detail-info h3 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 25px;
-            background: linear-gradient(135deg, #FFFFFF 0%, var(--primary-light) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.2;
-        }
-
-        .memory-detail-meta {
-            display: flex;
-            gap: 30px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-
-        .memory-detail-meta div {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 1.05rem;
-            font-weight: 600;
-        }
-
-        .memory-detail-notes {
-            margin-top: 35px;
-        }
-
-        .memory-detail-notes h4 {
-            margin-bottom: 18px;
-            font-size: 1.4rem;
-            color: var(--light);
-            font-weight: 700;
-        }
-
-        .memory-detail-notes p {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.1rem;
-            line-height: 1.7;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 25px;
-            border-radius: 16px;
-            border-left: 4px solid var(--primary);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--gradient-dark);
-            padding: 100px 0 50px;
-            position: relative;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .footer-logo {
-            font-size: 3rem;
-            font-weight: 900;
-            margin-bottom: 40px;
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            margin-bottom: 50px;
-        }
-
-        .footer-links a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            transition: var(--transition);
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .footer-links a:hover {
-            color: var(--primary-light);
-            transform: translateY(-2px);
-        }
-
-        .copyright {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 1rem;
-            font-weight: 500;
-        }
-
-        /* Loading */
-        .loading {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 80px;
-        }
-
-        .spinner {
-            width: 60px;
-            height: 60px;
-            border: 5px solid rgba(108, 99, 255, 0.2);
-            border-left: 5px solid var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 100px 50px;
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        .empty-state i {
-            font-size: 6rem;
-            margin-bottom: 35px;
-            color: var(--gray);
-            opacity: 0.5;
-        }
-
-        .empty-state h3 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-            color: var(--light);
-            font-weight: 700;
-        }
-
-        .empty-state p {
-            font-size: 1.2rem;
-            margin-bottom: 35px;
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(60px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes modalFadeIn {
-            from {
-                opacity: 0;
-                transform: scale(0.85) translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 1200px) {
-            .hero h1 {
-                font-size: 4rem;
-            }
-            .main-content {
+        @media (max-width: 992px) {
+            .main-layout {
                 grid-template-columns: 1fr;
             }
             .sidebar {
                 display: none;
             }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links, .user-actions {
+            .nav-links {
                 display: none;
             }
-            .mobile-menu {
-                display: block;
-            }
-            .hero h1 {
-                font-size: 3rem;
-            }
-            .hero-features {
-                grid-template-columns: 1fr;
-            }
-            .upload-form {
-                grid-template-columns: 1fr;
-            }
-            .memory-detail {
-                grid-template-columns: 1fr;
-            }
-            .analytics {
-                grid-template-columns: 1fr 1fr;
-            }
-            .content-header {
-                flex-direction: column;
-                gap: 25px;
-                align-items: flex-start;
-            }
-            .search-bar {
-                width: 100%;
-            }
         }
 
-        @media (max-width: 576px) {
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            .analytics {
-                grid-template-columns: 1fr;
-            }
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-            .container {
-                padding: 0 20px;
-            }
-            .hero h1 {
-                font-size: 2.5rem;
-            }
+        /* Sidebar Menu */
+        .sidebar {
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 90px;
         }
+
+        .sidebar-heading {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-subtle);
+            margin: 12px 0 8px 12px;
+            font-weight: 700;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .sidebar-menu li a .menu-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-menu li a:hover {
+            color: var(--text-main);
+            background: var(--bg-glass);
+        }
+
+        .sidebar-menu li a.active {
+            color: white;
+            background: var(--gradient-primary);
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .badge-count {
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 28px;
+            min-height: 600px;
+        }
+
+        .content-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .view-title-group h2 {
+            font-size: 1.6rem;
+            color: var(--text-main);
+        }
+
+        .view-title-group p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* Search & Filter Bar */
+        .filter-search-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 280px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 16px 10px 38px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-subtle);
+            font-size: 0.85rem;
+        }
+
+        .select-filter {
+            padding: 10px 16px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            color: var(--text-main);
+            font-size: 0.88rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           STATS CARDS & UPLOAD SECTION
+           ========================================================================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            padding: 18px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-light);
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .stat-info h4 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+        }
+
+        .stat-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Upload Zone */
+        .upload-card {
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            margin-bottom: 35px;
+        }
+
+        .dropzone {
+            border: 2px dashed var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 35px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--bg-glass);
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .dropzone-icon {
+            font-size: 2.8rem;
+            color: var(--primary-light);
+            margin-bottom: 12px;
+        }
+
+        .upload-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            padding: 10px 14px;
+            background: var(--bg-base);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* ==========================================================================
+           MEMORY GALLERY & CARDS
+           ========================================================================== */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .memory-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-media {
+            height: 180px;
+            width: 100%;
+            background: var(--bg-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .memory-card:hover .card-media img {
+            transform: scale(1.05);
+        }
+
+        .card-media-icon {
+            font-size: 3.5rem;
+            color: var(--text-subtle);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            color: var(--primary-light);
+            border: 1px solid var(--border-glass);
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .fav-btn:hover {
+            transform: scale(1.15);
+            color: #fbbf24;
+        }
+
+        .fav-btn.active {
+            color: #fbbf24;
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+
+        .card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+
+        .card-title:hover {
+            color: var(--primary-light);
+        }
+
+        .card-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+            margin-bottom: 12px;
+        }
+
+        .tag-pill {
+            padding: 2px 8px;
+            border-radius: 50px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        /* ==========================================================================
+           TIMELINE & TAG CLOUD VIEWS
+           ========================================================================== */
+        .timeline-wrapper {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline-wrapper::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+        }
+
+        .timeline-node {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -26px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+            border: 2px solid var(--bg-base);
+        }
+
+        .timeline-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .timeline-card:hover {
+            transform: translateX(6px);
+            border-color: var(--primary);
+        }
+
+        /* Tag Cloud & Category Explorer */
+        .tag-cloud-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .tag-bubble {
+            padding: 8px 16px;
+            border-radius: 50px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tag-bubble:hover, .tag-bubble.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        /* ==========================================================================
+           SETTINGS & THEME PICKER
+           ========================================================================== */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .settings-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .settings-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-swatches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .theme-swatch {
+            border: 2px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition);
+            background: var(--bg-base);
+        }
+
+        .theme-swatch:hover, .theme-swatch.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .swatch-color-bar {
+            height: 24px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .theme-swatch span {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           MODALS (AUTH, DETAIL, EDIT, SHARE)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 7, 12, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-xl);
+            max-width: 580px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-lg {
+            max-width: 860px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            color: var(--text-main);
+            background: var(--bg-card-hover);
+        }
+
+        .auth-tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 12px;
+        }
+
+        .auth-tab-btn {
+            padding: 8px 18px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.95rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .auth-tab-btn.active {
+            color: var(--primary-light);
+            background: rgba(99, 102, 241, 0.12);
+        }
+
+        /* Detail Modal Layout */
+        .detail-media-container {
+            width: 100%;
+            max-height: 380px;
+            background: var(--bg-base);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .detail-media-container img, .detail-media-container video {
+            max-width: 100%;
+            max-height: 380px;
+            object-fit: contain;
+        }
+
+        .detail-media-container audio {
+            width: 80%;
+        }
+
+        .notes-quote-box {
+            padding: 16px;
+            background: var(--bg-base);
+            border-left: 4px solid var(--primary);
+            border-radius: var(--radius-sm);
+            margin: 16px 0;
+            font-style: italic;
+            color: var(--text-main);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 3.5rem;
+            color: var(--text-subtle);
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-md);
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .toast.success i { color: var(--success); }
+        .toast.error i { color: var(--danger); }
+        .toast.info i { color: var(--accent); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
     </style>
 </head>
 <body>
-    <!-- Animated Background -->
-    <div class="background-animation">
-        <div class="floating-shape shape-1"></div>
-        <div class="floating-shape shape-2"></div>
-        <div class="floating-shape shape-3"></div>
-        <div class="floating-shape shape-4"></div>
-    </div>
-
-    <!-- Particle Animation -->
-    <div class="particles" id="particles"></div>
-
-    <!-- Auth Modal -->
-    <div class="auth-modal" id="authModal">
-        <div class="auth-content glass">
-            <span class="close-modal" id="closeAuthModal">&times;</span>
-            <div class="auth-tabs">
-                <div class="auth-tab active" data-tab="login">Login</div>
-                <div class="auth-tab" data-tab="register">Register</div>
-            </div>
-            
-            <form class="auth-form active" id="loginForm">
-                <div class="form-group">
-                    <label>Username</label>
-                    <input type="text" id="loginUsername" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" id="loginPassword" class="form-control" required>
-                </div>
-                <button type="submit" class="btn btn-primary btn-full">Login</button>
-            </form>
-
-            <form class="auth-form" id="registerForm">
-                <div class="form-group">
-                    <label>Username</label>
-                    <input type="text" id="registerUsername" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" id="registerEmail" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" id="registerPassword" class="form-control" required>
-                </div>
-                <button type="submit" class="btn btn-primary btn-full">Register</button>
-            </form>
-        </div>
+    <!-- Ambient Glow Background -->
+    <div class="ambient-glow">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
     </div>
 
     <!-- Header -->
-    <header id="mainHeader">
-        <div class="container">
+    <header class="main-header">
+        <div class="app-container">
             <nav class="navbar">
-                <a href="#" class="logo">
-                    <i class="fas fa-brain"></i>
+                <a href="#" class="brand-logo" onclick="switchView('dashboard')">
+                    <div class="logo-icon"><i class="fas fa-gem"></i></div>
                     <span>Re:Link</span>
                 </a>
-                <div class="nav-links">
-                    <a href="#" class="active" data-view="dashboard">Home</a>
-                    <a href="#" data-view="gallery">Gallery</a>
-                    <a href="#" data-view="timeline">Timeline</a>
-                    <a href="#" data-view="analytics">Analytics</a>
-                </div>
-                <div class="user-actions">
-                    <button class="btn btn-outline" id="signInBtn">Sign In</button>
-                    <button class="btn btn-primary" id="signUpBtn">Sign Up</button>
-                </div>
-                <div class="mobile-menu">
-                    <i class="fas fa-bars"></i>
+
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="#" class="active" data-view="dashboard"><i class="fas fa-columns"></i> Dashboard</a></li>
+                    <li class="nav-item"><a href="#" data-view="gallery"><i class="fas fa-images"></i> Gallery</a></li>
+                    <li class="nav-item"><a href="#" data-view="timeline"><i class="fas fa-stream"></i> Timeline</a></li>
+                    <li class="nav-item"><a href="#" data-view="analytics"><i class="fas fa-chart-pie"></i> Analytics</a></li>
+                    <li class="nav-item"><a href="#" data-view="tags"><i class="fas fa-tags"></i> Tags</a></li>
+                    <li class="nav-item"><a href="#" data-view="favorites"><i class="fas fa-star"></i> Favorites</a></li>
+                </ul>
+
+                <div class="header-actions">
+                    <!-- Unauthenticated state -->
+                    <div id="unauthNav" style="display: flex; gap: 10px;">
+                        <button class="btn btn-outline" id="signInNavBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+                        <button class="btn btn-primary" id="signUpNavBtn"><i class="fas fa-user-plus"></i> Join Free</button>
+                    </div>
+
+                    <!-- Authenticated state -->
+                    <div id="authNav" class="user-profile-menu" style="display: none;">
+                        <div class="user-pill" id="userPill">
+                            <div class="user-avatar" id="navAvatar">U</div>
+                            <span class="user-name" id="navUsername">Username</span>
+                            <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--text-subtle);"></i>
+                        </div>
+                        <div class="user-dropdown glass-panel" id="userDropdown">
+                            <div class="dropdown-header">
+                                <p>Signed in as</p>
+                                <h5 id="dropdownEmail">user@example.com</h5>
+                            </div>
+                            <div class="dropdown-item" onclick="switchView('settings')"><i class="fas fa-cog"></i> Settings</div>
+                            <div class="dropdown-item" onclick="switchView('trash')"><i class="fas fa-trash-alt"></i> Trash Bin</div>
+                            <div class="dropdown-item danger" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Log Out</div>
+                        </div>
+                    </div>
                 </div>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Your Digital Sanctuary for Precious Memories</h1>
-                <p>Re:Link transforms how you preserve, organize, and relive life's most meaningful moments. Secure cloud storage meets emotional storytelling in one beautiful platform.</p>
-                <div class="hero-buttons">
-                    <button class="btn btn-primary" id="startUpload">
-                        <i class="fas fa-cloud-upload-alt"></i> Start Uploading
-                    </button>
-                    <button class="btn btn-outline">
-                        <i class="fas fa-play-circle"></i> Watch Demo
-                    </button>
-                </div>
-                
-                <div class="hero-features">
-                    <div class="feature-card glass">
-                        <div class="feature-icon">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <h3>Military-Grade Security</h3>
-                        <p>End-to-end encryption ensures your memories remain private and secure forever</p>
-                    </div>
-                    <div class="feature-card glass">
-                        <div class="feature-icon">
-                            <i class="fas fa-robot"></i>
-                        </div>
-                        <h3>AI-Powered Organization</h3>
-                        <p>Smart tagging, facial recognition, and automatic categorization</p>
-                    </div>
-                    <div class="feature-card glass">
-                        <div class="feature-icon">
-                            <i class="fas fa-heart-circle-check"></i>
-                        </div>
-                        <h3>Emotional Intelligence</h3>
-                        <p>Add feelings, stories, and context to every precious moment</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Hero Section (Shown on Dashboard) -->
+        <section class="hero-section" id="heroBanner">
+            <div class="hero-badge"><i class="fas fa-sparkles"></i> Re:Link 2.0 Digital Sanctuary</div>
+            <h1 class="hero-title">Preserve Life's Precious Moments</h1>
+            <p class="hero-subtitle">Your private vault for memories, emotions, and stories. Securely store media, tag milestones, and revisit life's journey anytime.</p>
+        </section>
 
-    <!-- Main Content -->
-    <div class="container">
-        <div class="main-content">
-            <!-- Sidebar -->
-            <aside class="sidebar glass">
+        <!-- Main Layout (Sidebar + Content View) -->
+        <div class="main-layout">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar glass-panel">
+                <div class="sidebar-heading">Vault Navigation</div>
                 <ul class="sidebar-menu">
-                    <li><a href="#" class="active" data-view="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
-                    <li><a href="#" data-view="gallery"><i class="fas fa-images"></i> Gallery</a></li>
-                    <li><a href="#" data-view="timeline"><i class="fas fa-history"></i> Timeline</a></li>
-                    <li><a href="#" data-view="analytics"><i class="fas fa-chart-pie"></i> Analytics</a></li>
-                    <li><a href="#" data-view="tags"><i class="fas fa-tags"></i> Tags</a></li>
-                    <li><a href="#" data-view="favorites"><i class="fas fa-star"></i> Favorites</a></li>
-                    <li><a href="#" data-view="trash"><i class="fas fa-trash"></i> Trash</a></li>
-                    <li><a href="#" data-view="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                    <li><a href="#" class="active" data-view="dashboard"><div class="menu-content"><i class="fas fa-columns"></i> Dashboard</div></a></li>
+                    <li><a href="#" data-view="gallery"><div class="menu-content"><i class="fas fa-images"></i> Gallery</div><span class="badge-count" id="sidebarTotalCount">0</span></a></li>
+                    <li><a href="#" data-view="timeline"><div class="menu-content"><i class="fas fa-stream"></i> Timeline</div></a></li>
+                    <li><a href="#" data-view="analytics"><div class="menu-content"><i class="fas fa-chart-pie"></i> Analytics</div></a></li>
+                    <li><a href="#" data-view="tags"><div class="menu-content"><i class="fas fa-tags"></i> Tags & Topics</div></a></li>
+                    <li><a href="#" data-view="favorites"><div class="menu-content"><i class="fas fa-star" style="color: #fbbf24;"></i> Favorites</div><span class="badge-count" id="sidebarFavCount">0</span></a></li>
+                </ul>
+
+                <div class="sidebar-heading">Account & System</div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" data-view="trash"><div class="menu-content"><i class="fas fa-trash-alt"></i> Trash Bin</div><span class="badge-count" id="sidebarTrashCount">0</span></a></li>
+                    <li><a href="#" data-view="settings"><div class="menu-content"><i class="fas fa-sliders"></i> Settings & Themes</div></a></li>
                 </ul>
             </aside>
 
-            <!-- Content Area -->
-            <main class="content-area glass">
+            <!-- Main Dynamic Content Area -->
+            <main class="content-area glass-panel">
+                <!-- Content Header & Search Bar -->
                 <div class="content-header">
-                    <h2 id="contentTitle">My Memories</h2>
-                    <div class="search-bar">
-                        <input type="text" id="searchInput" placeholder="Search memories by title, tags, or category...">
-                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    <div class="view-title-group">
+                        <h2 id="viewTitle">Dashboard Overview</h2>
+                        <p id="viewSubtitle">Welcome back to your personal memory vault</p>
+                    </div>
+
+                    <div class="filter-search-bar" id="filterSearchBar">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search memories, notes, or tags...">
+                        </div>
+                        <select class="select-filter" id="typeFilter">
+                            <option value="all">All Media Types</option>
+                            <option value="image">Photos & Images</option>
+                            <option value="video">Videos</option>
+                            <option value="audio">Audio Notes</option>
+                            <option value="document">Documents</option>
+                        </select>
+                        <select class="select-filter" id="sortFilter">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="title">Title (A-Z)</option>
+                            <option value="size">File Size</option>
+                        </select>
                     </div>
                 </div>
 
-                <!-- Upload Section -->
-                <section class="upload-section" id="uploadSection">
-                    <h3>Upload New Memory</h3>
-                    <div class="upload-area glass" id="uploadArea">
-                        <i class="fas fa-cloud-upload-alt"></i>
-                        <p>Drag & drop files here or click to browse</p>
-                        <p class="small">Supports: JPG, PNG, GIF, MP4, MOV, PDF, DOC, MP3, WAV (Max: 50MB)</p>
-                        <input type="file" id="fileInput" style="display: none;" accept=".png,.jpg,.jpeg,.gif,.mp4,.mov,.avi,.pdf,.doc,.docx,.mp3,.wav">
+                <!-- 1. DASHBOARD VIEW -->
+                <div class="view-panel" id="dashboardView">
+                    <!-- Quick Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-database"></i></div>
+                            <div class="stat-info">
+                                <h4 id="statTotalMemories">0</h4>
+                                <p>Saved Memories</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: #34d399;"><i class="fas fa-hdd"></i></div>
+                            <div class="stat-info">
+                                <h4 id="statStorageUsed">0 KB</h4>
+                                <p>Storage Used</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24;"><i class="fas fa-star"></i></div>
+                            <div class="stat-info">
+                                <h4 id="statFavorites">0</h4>
+                                <p>Starred Moments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(6, 182, 212, 0.15); color: #22d3ee;"><i class="fas fa-layer-group"></i></div>
+                            <div class="stat-info">
+                                <h4 id="statCategories">0</h4>
+                                <p>Collections</p>
+                            </div>
+                        </div>
                     </div>
-                    <form class="upload-form" id="uploadForm">
-                        <div class="form-group">
-                            <label for="memoryTitle">Memory Title</label>
-                            <input type="text" id="memoryTitle" class="form-control" placeholder="Give this memory a meaningful title" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="memoryCategory">Category</label>
-                            <select id="memoryCategory" class="form-control" required>
-                                <option value="">Choose a category</option>
-                                <option value="personal">Personal</option>
-                                <option value="family">Family</option>
-                                <option value="travel">Travel</option>
-                                <option value="work">Work</option>
-                                <option value="celebration">Celebration</option>
-                                <option value="milestone">Milestone</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group form-full">
-                            <label for="memoryTags">Tags (comma separated)</label>
-                            <input type="text" id="memoryTags" class="form-control" placeholder="e.g. vacation, family, summer, beach, 2023">
-                        </div>
-                        <div class="form-group form-full">
-                            <label for="memoryNotes">Emotional Notes & Story</label>
-                            <textarea id="memoryNotes" class="form-control" rows="5" placeholder="How does this memory make you feel? What's the story behind it?"></textarea>
-                        </div>
-                        <div class="form-group form-full">
-                            <button type="submit" class="btn btn-accent" id="saveMemoryBtn">
-                                <i class="fas fa-save"></i> Save Memory to Vault
+
+                    <!-- Upload Memory Form -->
+                    <div class="upload-card">
+                        <h3 style="margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-cloud-arrow-up" style="color: var(--primary-light);"></i> Capture a New Memory
+                        </h3>
+                        <form id="uploadMemoryForm">
+                            <div class="dropzone" id="dropzoneArea">
+                                <input type="file" id="filePicker" style="display: none;">
+                                <div class="dropzone-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                                <h4 id="dropzoneText">Drag & drop files here, or click to browse</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Supports Images, Videos, Audio recordings, and Documents (up to 50MB)</p>
+                            </div>
+
+                            <div class="upload-form-grid">
+                                <div class="form-group">
+                                    <label>Memory Title</label>
+                                    <input type="text" id="memoryTitle" class="form-control" placeholder="e.g. Venice Summer Vacation" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Category Collection</label>
+                                    <select id="memoryCategory" class="form-control">
+                                        <option value="travel">✈️ Travel & Adventures</option>
+                                        <option value="family">👨‍👩‍👧 Family & Friends</option>
+                                        <option value="work">💼 Career & Projects</option>
+                                        <option value="milestone">🏆 Milestones & Achievements</option>
+                                        <option value="creative">🎨 Art & Inspiration</option>
+                                        <option value="other">📦 Other Memories</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Tags (comma separated)</label>
+                                    <input type="text" id="memoryTags" class="form-control" placeholder="e.g. sunset, beach, vacation, 2026">
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-top: 16px;">
+                                <label>Emotional Notes & Story (How did you feel?)</label>
+                                <textarea id="memoryNotes" class="form-control" placeholder="Write the story behind this moment... What made it unforgettable?"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="margin-top: 18px; width: 100%;" id="uploadSubmitBtn">
+                                <i class="fas fa-plus-circle"></i> Save to Memory Vault
                             </button>
+                        </form>
+                    </div>
+
+                    <!-- Recent Memories Grid -->
+                    <h3 style="margin-bottom: 16px;">Recent Memories</h3>
+                    <div class="memory-grid" id="dashboardMemoryGrid">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- 2. GALLERY VIEW -->
+                <div class="view-panel" id="galleryView" style="display: none;">
+                    <div class="memory-grid" id="galleryMemoryGrid">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- 3. TIMELINE VIEW -->
+                <div class="view-panel" id="timelineView" style="display: none;">
+                    <div class="timeline-wrapper" id="timelineList">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- 4. ANALYTICS VIEW -->
+                <div class="view-panel" id="analyticsView" style="display: none;">
+                    <div class="stats-grid" id="analyticsCards">
+                        <!-- Stat breakdown -->
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 24px;">
+                        <div class="glass-panel" style="padding: 24px;">
+                            <h3 style="margin-bottom: 18px;"><i class="fas fa-photo-film" style="color: var(--primary-light);"></i> Media Format Distribution</h3>
+                            <div id="analyticsFormatList" style="display: flex; flex-direction: column; gap: 14px;">
+                                <!-- Format bars -->
+                            </div>
                         </div>
-                    </form>
-                </section>
 
-                <!-- Analytics Section -->
-                <section class="analytics-section" id="analyticsSection" style="display: none;">
-                    <h3>Storage Analytics</h3>
-                    <div class="analytics" id="analyticsContainer">
-                        <!-- Analytics will be loaded here -->
+                        <div class="glass-panel" style="padding: 24px;">
+                            <h3 style="margin-bottom: 18px;"><i class="fas fa-folder-open" style="color: var(--accent);"></i> Category Distribution</h3>
+                            <div id="analyticsCategoryList" style="display: flex; flex-direction: column; gap: 14px;">
+                                <!-- Category bars -->
+                            </div>
+                        </div>
                     </div>
-                </section>
+                </div>
 
-                <!-- Gallery Section -->
-                <section id="gallerySection">
-                    <h3>Recent Memories</h3>
-                    <div class="gallery" id="galleryContainer">
-                        <!-- Memories will be loaded here -->
+                <!-- 5. TAGS & TOPICS VIEW -->
+                <div class="view-panel" id="tagsView" style="display: none;">
+                    <h3 style="margin-bottom: 14px;">Explore by Tags</h3>
+                    <div class="tag-cloud-grid" id="tagCloud">
+                        <!-- Dynamic tag chips -->
                     </div>
-                </section>
 
-                <!-- Timeline Section -->
-                <section id="timelineSection" style="display: none; margin-top: 40px;">
-                    <h3>Memory Timeline</h3>
-                    <div class="timeline" id="timelineContainer">
-                        <!-- Timeline will be loaded here -->
+                    <h3 style="margin-bottom: 16px;" id="tagResultsHeader">Memories with Selected Tag</h3>
+                    <div class="memory-grid" id="tagMemoryGrid">
+                        <!-- Filtered memories -->
                     </div>
-                </section>
+                </div>
+
+                <!-- 6. FAVORITES VIEW -->
+                <div class="view-panel" id="favoritesView" style="display: none;">
+                    <div class="memory-grid" id="favoritesMemoryGrid">
+                        <!-- Filtered favorite memories -->
+                    </div>
+                </div>
+
+                <!-- 7. TRASH BIN VIEW -->
+                <div class="view-panel" id="trashView" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <p style="color: var(--text-muted);">Trashed items can be restored or permanently removed.</p>
+                        <button class="btn btn-danger btn-sm" id="emptyTrashBtn"><i class="fas fa-dumpster-fire"></i> Empty Trash Bin</button>
+                    </div>
+                    <div class="memory-grid" id="trashMemoryGrid">
+                        <!-- Trashed memories -->
+                    </div>
+                </div>
+
+                <!-- 8. SETTINGS & THEMES VIEW -->
+                <div class="view-panel" id="settingsView" style="display: none;">
+                    <div class="settings-grid">
+                        <!-- Theme Selector -->
+                        <div class="settings-card">
+                            <h3><i class="fas fa-palette" style="color: var(--primary-light);"></i> UI Theme Customizer</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Select your preferred look & feel for Re:Link.</p>
+                            
+                            <div class="theme-swatches">
+                                <div class="theme-swatch active" data-theme-name="cyber-indigo">
+                                    <div class="swatch-color-bar" style="background: linear-gradient(135deg, #6366f1, #06b6d4);"></div>
+                                    <span>Cyber Indigo</span>
+                                </div>
+                                <div class="theme-swatch" data-theme-name="aurora-emerald">
+                                    <div class="swatch-color-bar" style="background: linear-gradient(135deg, #10b981, #06b6d4);"></div>
+                                    <span>Aurora Emerald</span>
+                                </div>
+                                <div class="theme-swatch" data-theme-name="sunset-coral">
+                                    <div class="swatch-color-bar" style="background: linear-gradient(135deg, #f43f5e, #fb923c);"></div>
+                                    <span>Sunset Coral</span>
+                                </div>
+                                <div class="theme-swatch" data-theme-name="obsidian-luxury">
+                                    <div class="swatch-color-bar" style="background: linear-gradient(135deg, #f59e0b, #1e293b);"></div>
+                                    <span>Obsidian Gold</span>
+                                </div>
+                                <div class="theme-swatch" data-theme-name="light-luxe">
+                                    <div class="swatch-color-bar" style="background: linear-gradient(135deg, #4f46e5, #ffffff);"></div>
+                                    <span>Light Luxe</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Profile Info -->
+                        <div class="settings-card">
+                            <h3><i class="fas fa-user-shield" style="color: var(--accent);"></i> Account Profile</h3>
+                            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px;">
+                                <div class="form-group">
+                                    <label>Username</label>
+                                    <input type="text" id="settingsUsername" class="form-control" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" id="settingsEmail" class="form-control" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Member Since</label>
+                                    <input type="text" id="settingsMemberSince" class="form-control" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Change Password -->
+                        <div class="settings-card">
+                            <h3><i class="fas fa-key" style="color: var(--secondary);"></i> Change Password</h3>
+                            <form id="changePasswordForm" style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px;">
+                                <div class="form-group">
+                                    <label>Current Password</label>
+                                    <input type="password" id="currentPasswordInput" class="form-control" required placeholder="Enter current password">
+                                </div>
+                                <div class="form-group">
+                                    <label>New Password</label>
+                                    <input type="password" id="newPasswordInput" class="form-control" required placeholder="At least 6 characters">
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="margin-top: 8px;"><i class="fas fa-lock"></i> Update Password</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
             </main>
         </div>
     </div>
 
-    <!-- Memory Detail Modal -->
-    <div class="modal" id="memoryModal">
-        <div class="modal-content glass">
-            <span class="close-modal" id="closeModal">&times;</span>
-            <div class="memory-detail" id="memoryDetail">
-                <!-- Memory details will be loaded here -->
+    <!-- ==========================================================================
+         MODALS
+         ========================================================================== -->
+    <!-- Authentication Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <div class="auth-tab-buttons">
+                <button class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Sign In</button>
+                <button class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">Create Account</button>
             </div>
-        </div>
-    </div>
 
-    <!-- Loading Indicator -->
-    <div class="loading" id="loadingIndicator" style="display: none;">
-        <div class="spinner"></div>
-    </div>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">Re:Link</div>
-                <div class="footer-links">
-                    <a href="#">About</a>
-                    <a href="#">Features</a>
-                    <a href="#">Pricing</a>
-                    <a href="#">Privacy</a>
-                    <a href="#">Contact</a>
+            <!-- Login Form -->
+            <form id="loginForm">
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" class="form-control" placeholder="Enter your username" required>
                 </div>
-                <p class="copyright">© 2023 Re:Link. Crafted with ❤️ for your precious memories. Every moment matters.</p>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-arrow-right-to-bracket"></i> Sign In to Vault</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" style="display: none;">
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label>Username</label>
+                    <input type="text" id="regUsername" class="form-control" placeholder="Choose a unique username" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail" class="form-control" placeholder="yourname@domain.com" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" class="form-control" placeholder="At least 6 characters" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-user-check"></i> Register & Enter Vault</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Memory Detail Modal -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-box modal-lg">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <div id="detailContent">
+                <!-- Rendered dynamically -->
             </div>
         </div>
-    </footer>
+    </div>
 
+    <!-- Edit Memory Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <h3 style="margin-bottom: 18px;"><i class="fas fa-edit" style="color: var(--primary-light);"></i> Edit Memory</h3>
+            <form id="editMemoryForm">
+                <input type="hidden" id="editMemoryId">
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label>Title</label>
+                    <input type="text" id="editTitle" class="form-control" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label>Category</label>
+                    <select id="editCategory" class="form-control">
+                        <option value="travel">✈️ Travel & Adventures</option>
+                        <option value="family">👨‍👩‍👧 Family & Friends</option>
+                        <option value="work">💼 Career & Projects</option>
+                        <option value="milestone">🏆 Milestones & Achievements</option>
+                        <option value="creative">🎨 Art & Inspiration</option>
+                        <option value="other">📦 Other Memories</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label>Tags (comma separated)</label>
+                    <input type="text" id="editTags" class="form-control">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Emotional Notes</label>
+                    <textarea id="editNotes" class="form-control" rows="4"></textarea>
+                </div>
+                <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-outline" onclick="closeModals()">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT APPLICATION CORE
+         ========================================================================== -->
     <script>
-        // Create particle animation
-        function createParticles() {
-            const particlesContainer = document.getElementById('particles');
-            const particleCount = 50;
+        // Global Application State
+        const AppState = {
+            currentUser: null,
+            memories: [],
+            trashedMemories: [],
+            activeView: 'dashboard',
+            selectedTag: null,
+            selectedFile: null,
+            theme: localStorage.getItem('relink-theme') || 'cyber-indigo'
+        };
+
+        // Initialize Theme immediately
+        document.documentElement.setAttribute('data-theme', AppState.theme);
+
+        // DOM Ready
+        document.addEventListener('DOMContentLoaded', async () => {
+            setupThemeCustomizer();
+            setupEventListeners();
+            await checkAuthStatus();
+        });
+
+        // Toast Notification System
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
             
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
+            const iconMap = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                info: 'fa-info-circle'
+            };
+            
+            toast.innerHTML = `<i class="fas ${iconMap[type] || 'fa-info-circle'}"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Theme Customizer Setup
+        function setupThemeCustomizer() {
+            document.querySelectorAll('.theme-swatch').forEach(swatch => {
+                const themeName = swatch.getAttribute('data-theme-name');
+                if (themeName === AppState.theme) {
+                    swatch.classList.add('active');
+                } else {
+                    swatch.classList.remove('active');
+                }
                 
-                // Random properties
-                const size = Math.random() * 3 + 1;
-                const left = Math.random() * 100;
-                const animationDuration = Math.random() * 20 + 10;
-                const animationDelay = Math.random() * 20;
+                swatch.addEventListener('click', () => {
+                    document.querySelectorAll('.theme-swatch').forEach(s => s.classList.remove('active'));
+                    swatch.classList.add('active');
+                    AppState.theme = themeName;
+                    localStorage.setItem('relink-theme', themeName);
+                    document.documentElement.setAttribute('data-theme', themeName);
+                    showToast(`Theme changed to ${swatch.querySelector('span').innerText}`, 'info');
+                });
+            });
+        }
+
+        // Auth Status Verification
+        async function checkAuthStatus() {
+            try {
+                const res = await fetch('/api/auth/status');
+                const data = await res.json();
                 
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                particle.style.left = `${left}vw`;
-                particle.style.animationDuration = `${animationDuration}s`;
-                particle.style.animationDelay = `${animationDelay}s`;
-                
-                particlesContainer.appendChild(particle);
+                if (data.authenticated) {
+                    AppState.currentUser = data;
+                    renderAuthenticatedUI(data);
+                    await loadAllVaultData();
+                } else {
+                    AppState.currentUser = null;
+                    renderUnauthenticatedUI();
+                }
+            } catch (err) {
+                console.error('Auth verification error:', err);
+                renderUnauthenticatedUI();
             }
         }
 
-        // Enhanced JavaScript with animations
-        document.addEventListener('DOMContentLoaded', function() {
-            createParticles();
+        function renderAuthenticatedUI(user) {
+            document.getElementById('unauthNav').style.display = 'none';
+            document.getElementById('authNav').style.display = 'block';
+            document.getElementById('navUsername').textContent = user.username;
+            document.getElementById('navAvatar').textContent = user.username.charAt(0).toUpperCase();
+            document.getElementById('dropdownEmail').textContent = user.email;
             
-            // Header scroll effect
-            const header = document.getElementById('mainHeader');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 100) {
-                    header.classList.add('scrolled');
+            // Populate settings tab
+            document.getElementById('settingsUsername').value = user.username;
+            document.getElementById('settingsEmail').value = user.email;
+            document.getElementById('settingsMemberSince').value = user.created_at || 'Recently';
+        }
+
+        function renderUnauthenticatedUI() {
+            document.getElementById('unauthNav').style.display = 'flex';
+            document.getElementById('authNav').style.display = 'none';
+            renderEmptyState('dashboardMemoryGrid', 'Sign in to access your digital memory sanctuary');
+            renderEmptyState('galleryMemoryGrid', 'Sign in to access your digital memory sanctuary');
+        }
+
+        // Load Vault Data
+        async function loadAllVaultData() {
+            if (!AppState.currentUser) return;
+            try {
+                const [memoriesRes, analyticsRes, trashedRes] = await Promise.all([
+                    fetch('/api/memories'),
+                    fetch('/api/analytics'),
+                    fetch('/api/memories?trashed=true')
+                ]);
+
+                if (memoriesRes.ok) {
+                    AppState.memories = await memoriesRes.json();
+                    renderMemories();
+                    renderTimeline();
+                }
+
+                if (trashedRes.ok) {
+                    AppState.trashedMemories = await trashedRes.json();
+                    renderTrash();
+                }
+
+                if (analyticsRes.ok) {
+                    const analytics = await analyticsRes.json();
+                    renderAnalytics(analytics);
+                }
+
+                await loadTagsCloud();
+            } catch (err) {
+                console.error('Error fetching vault data:', err);
+            }
+        }
+
+        // Render Memory Cards & Gallery
+        function renderMemories() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const typeFilter = document.getElementById('typeFilter').value;
+            const sortFilter = document.getElementById('sortFilter').value;
+
+            let filtered = [...AppState.memories];
+
+            // Apply search
+            if (query) {
+                filtered = filtered.filter(m => 
+                    m.title.toLowerCase().includes(query) ||
+                    m.category.toLowerCase().includes(query) ||
+                    m.notes.toLowerCase().includes(query) ||
+                    m.tags.some(t => t.toLowerCase().includes(query))
+                );
+            }
+
+            // Apply media type filter
+            if (typeFilter !== 'all') {
+                filtered = filtered.filter(m => m.file_type === typeFilter);
+            }
+
+            // Apply sorting
+            if (sortFilter === 'newest') {
+                filtered.sort((a, b) => new Date(b.upload_date) - new Date(a.upload_date));
+            } else if (sortFilter === 'oldest') {
+                filtered.sort((a, b) => new Date(a.upload_date) - new Date(b.upload_date));
+            } else if (sortFilter === 'title') {
+                filtered.sort((a, b) => a.title.localeCompare(b.title));
+            } else if (sortFilter === 'size') {
+                filtered.sort((a, b) => b.file_size - a.file_size);
+            }
+
+            // Render to Dashboard (recent 6)
+            renderMemoryGrid('dashboardMemoryGrid', filtered.slice(0, 6));
+
+            // Render to Gallery
+            renderMemoryGrid('galleryMemoryGrid', filtered);
+
+            // Render to Favorites View
+            const favs = filtered.filter(m => m.is_favorite);
+            renderMemoryGrid('favoritesMemoryGrid', favs, 'No starred memories yet. Click the star on any memory to favorite it!');
+        }
+
+        function renderMemoryGrid(containerId, list, emptyMsg = 'No memories found in this collection') {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            if (list.length === 0) {
+                renderEmptyState(containerId, emptyMsg);
+                return;
+            }
+
+            container.innerHTML = list.map(m => `
+                <div class="memory-card" data-id="${m.id}">
+                    <div class="card-media" onclick="openDetailModal('${m.id}')">
+                        ${m.file_type === 'image' 
+                            ? `<img src="/static/uploads/${m.filename}" alt="${m.title}" onerror="this.onerror=null; this.src=''; this.parentElement.innerHTML='<div class=\\'card-media-icon\\'><i class=\\'fas fa-image\\'></i></div>';">`
+                            : `<div class="card-media-icon"><i class="fas ${m.file_icon}"></i></div>`
+                        }
+                        <span class="card-badge">${m.category}</span>
+                        <button class="fav-btn ${m.is_favorite ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavorite('${m.id}')" title="Toggle Favorite">
+                            <i class="fas fa-star"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title" onclick="openDetailModal('${m.id}')">${m.title}</div>
+                        <div class="card-meta">
+                            <span><i class="far fa-calendar-alt"></i> ${m.display_date}</span>
+                            <span><i class="fas fa-hard-drive"></i> ${m.formatted_size}</span>
+                        </div>
+                        <div class="card-tags">
+                            ${m.tags.slice(0, 3).map(t => `<span class="tag-pill">#${t}</span>`).join('')}
+                            ${m.tags.length > 3 ? `<span class="tag-pill">+${m.tags.length - 3}</span>` : ''}
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-outline btn-sm" onclick="openDetailModal('${m.id}')"><i class="fas fa-eye"></i> View</button>
+                            <div style="display: flex; gap: 6px;">
+                                <button class="btn btn-outline btn-sm btn-icon" onclick="openEditModal('${m.id}')" title="Edit"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-outline btn-sm btn-icon" onclick="shareMemory('${m.id}')" title="Share Link"><i class="fas fa-share-nodes"></i></button>
+                                <button class="btn btn-danger btn-sm btn-icon" onclick="trashMemory('${m.id}')" title="Move to Trash"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Timeline
+        function renderTimeline() {
+            const container = document.getElementById('timelineList');
+            if (!container) return;
+
+            if (AppState.memories.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-stream"></i><h3>No timeline entries yet</h3><p>Upload memories to start building your chronological journey.</p></div>';
+                return;
+            }
+
+            const sorted = [...AppState.memories].sort((a, b) => new Date(b.upload_date) - new Date(a.upload_date));
+            container.innerHTML = sorted.map(m => `
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <span style="font-weight: 700; color: var(--primary-light); font-size: 0.85rem;"><i class="far fa-calendar-check"></i> ${m.display_date}</span>
+                            <span class="card-badge" style="position: static;">${m.category}</span>
+                        </div>
+                        <h4 style="margin-bottom: 6px; cursor: pointer;" onclick="openDetailModal('${m.id}')">${m.title}</h4>
+                        ${m.notes ? `<p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">"${m.notes.length > 140 ? m.notes.substring(0, 140) + '...' : m.notes}"</p>` : ''}
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                            ${m.tags.map(t => `<span class="tag-pill">#${t}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Analytics
+        function renderAnalytics(data) {
+            document.getElementById('statTotalMemories').textContent = data.total_files;
+            document.getElementById('statStorageUsed').textContent = data.formatted_size;
+            document.getElementById('statFavorites').textContent = data.favorites_count || 0;
+            document.getElementById('statCategories').textContent = Object.keys(data.category_breakdown || {}).length;
+
+            document.getElementById('sidebarTotalCount').textContent = data.total_files;
+            document.getElementById('sidebarFavCount').textContent = data.favorites_count || 0;
+            document.getElementById('sidebarTrashCount').textContent = data.trashed_count || 0;
+
+            const formatContainer = document.getElementById('analyticsFormatList');
+            if (formatContainer && data.type_breakdown) {
+                const total = data.total_files || 1;
+                formatContainer.innerHTML = Object.entries(data.type_breakdown).map(([type, count]) => `
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px;">
+                            <span style="text-transform: capitalize;">${type}</span>
+                            <span><strong>${count}</strong> files (${Math.round(count / total * 100)}%)</span>
+                        </div>
+                        <div style="height: 8px; background: var(--bg-base); border-radius: 50px; overflow: hidden;">
+                            <div style="width: ${Math.round(count / total * 100)}%; height: 100%; background: var(--gradient-primary); border-radius: 50px;"></div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const categoryContainer = document.getElementById('analyticsCategoryList');
+            if (categoryContainer && data.category_breakdown) {
+                const total = data.total_files || 1;
+                categoryContainer.innerHTML = Object.entries(data.category_breakdown).map(([cat, count]) => `
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px;">
+                            <span style="text-transform: capitalize;">${cat}</span>
+                            <span><strong>${count}</strong> (${Math.round(count / total * 100)}%)</span>
+                        </div>
+                        <div style="height: 8px; background: var(--bg-base); border-radius: 50px; overflow: hidden;">
+                            <div style="width: ${Math.round(count / total * 100)}%; height: 100%; background: var(--gradient-accent); border-radius: 50px;"></div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Render Tags Cloud
+        async function loadTagsCloud() {
+            try {
+                const res = await fetch('/api/memories/tags');
+                if (!res.ok) return;
+                const data = await res.json();
+                const container = document.getElementById('tagCloud');
+                if (!container) return;
+
+                if (Object.keys(data.tags).length === 0) {
+                    container.innerHTML = '<p style="color: var(--text-muted);">No tags created yet. Add tags when uploading memories!</p>';
+                    return;
+                }
+
+                container.innerHTML = Object.entries(data.tags).map(([tag, count]) => `
+                    <div class="tag-bubble ${AppState.selectedTag === tag ? 'active' : ''}" onclick="filterByTag('${tag}')">
+                        <span>#${tag}</span>
+                        <span class="badge-count">${count}</span>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error('Error loading tags:', err);
+            }
+        }
+
+        function filterByTag(tag) {
+            AppState.selectedTag = tag;
+            document.querySelectorAll('.tag-bubble').forEach(b => {
+                if (b.innerText.includes(`#${tag}`)) b.classList.add('active');
+                else b.classList.remove('active');
+            });
+
+            document.getElementById('tagResultsHeader').textContent = `Memories Tagged with #${tag}`;
+            const filtered = AppState.memories.filter(m => m.tags.some(t => t.toLowerCase() === tag.toLowerCase()));
+            renderMemoryGrid('tagMemoryGrid', filtered, `No memories found for tag #${tag}`);
+        }
+
+        // Render Trash Bin
+        function renderTrash() {
+            const container = document.getElementById('trashMemoryGrid');
+            if (!container) return;
+
+            if (AppState.trashedMemories.length === 0) {
+                container.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;"><i class="fas fa-trash-alt"></i><h3>Trash Bin is Empty</h3><p>Deleted memories will appear here safely.</p></div>';
+                return;
+            }
+
+            container.innerHTML = AppState.trashedMemories.map(m => `
+                <div class="memory-card">
+                    <div class="card-media">
+                        ${m.file_type === 'image' 
+                            ? `<img src="/static/uploads/${m.filename}" alt="${m.title}">`
+                            : `<div class="card-media-icon"><i class="fas ${m.file_icon}"></i></div>`
+                        }
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">${m.title}</div>
+                        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">Size: ${m.formatted_size}</p>
+                        <div class="card-actions">
+                            <button class="btn btn-outline btn-sm" onclick="restoreMemory('${m.id}')"><i class="fas fa-undo"></i> Restore</button>
+                            <button class="btn btn-danger btn-sm" onclick="permanentDeleteMemory('${m.id}')"><i class="fas fa-times"></i> Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderEmptyState(containerId, message) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = `
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>${message}</h3>
+                    <p>Start preserving your favorite moments now.</p>
+                </div>
+            `;
+        }
+
+        // ==========================================================================
+        // ACTION HANDLERS (FAVORITE, TRASH, RESTORE, EDIT, DELETE, SHARE)
+        // ==========================================================================
+        async function toggleFavorite(memoryId) {
+            if (!AppState.currentUser) return showToast('Please sign in to favorite memories', 'error');
+            try {
+                const res = await fetch(`/api/memories/${memoryId}/favorite`, { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    const mem = AppState.memories.find(m => m.id === memoryId);
+                    if (mem) mem.is_favorite = data.is_favorite;
+                    renderMemories();
+                    showToast(data.is_favorite ? 'Added to Favorites ⭐' : 'Removed from Favorites', 'success');
+                }
+            } catch (err) {
+                showToast('Error updating favorite status', 'error');
+            }
+        }
+
+        async function trashMemory(memoryId) {
+            if (!AppState.currentUser) return;
+            try {
+                const res = await fetch(`/api/memories/${memoryId}/trash`, { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('Moved to Trash bin', 'info');
+                    closeModals();
+                    await loadAllVaultData();
+                }
+            } catch (err) {
+                showToast('Error moving memory to trash', 'error');
+            }
+        }
+
+        async function restoreMemory(memoryId) {
+            try {
+                const res = await fetch(`/api/memories/${memoryId}/restore`, { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('Memory restored successfully', 'success');
+                    await loadAllVaultData();
+                }
+            } catch (err) {
+                showToast('Error restoring memory', 'error');
+            }
+        }
+
+        async function permanentDeleteMemory(memoryId) {
+            if (!confirm('Are you sure you want to permanently delete this memory? This cannot be undone.')) return;
+            try {
+                const res = await fetch(`/api/memories/${memoryId}/permanent`, { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('Permanently deleted', 'success');
+                    await loadAllVaultData();
+                }
+            } catch (err) {
+                showToast('Error deleting memory', 'error');
+            }
+        }
+
+        function shareMemory(memoryId) {
+            const memory = AppState.memories.find(m => m.id === memoryId);
+            if (!memory) return;
+            const shareUrl = `${window.location.origin}/static/uploads/${memory.filename}`;
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                showToast('Direct file link copied to clipboard! 📋', 'success');
+            }).catch(() => {
+                prompt('Copy share link:', shareUrl);
+            });
+        }
+
+        // ==========================================================================
+        // MODALS (OPEN/CLOSE/SUBMISSIONS)
+        // ==========================================================================
+        function closeModals() {
+            document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('show'));
+        }
+
+        function openDetailModal(memoryId) {
+            const memory = AppState.memories.find(m => m.id === memoryId);
+            if (!memory) return;
+
+            let mediaPreview = '';
+            if (memory.file_type === 'image') {
+                mediaPreview = `<img src="/static/uploads/${memory.filename}" alt="${memory.title}">`;
+            } else if (memory.file_type === 'video') {
+                mediaPreview = `<video controls src="/static/uploads/${memory.filename}"></video>`;
+            } else if (memory.file_type === 'audio') {
+                mediaPreview = `<audio controls src="/static/uploads/${memory.filename}"></audio>`;
+            } else {
+                mediaPreview = `<div style="text-align: center; padding: 40px;"><i class="fas ${memory.file_icon}" style="font-size: 5rem; color: var(--primary-light); margin-bottom: 12px;"></i><h4>${memory.original_filename}</h4><a href="/static/uploads/${memory.filename}" target="_blank" class="btn btn-outline btn-sm" style="margin-top: 12px;"><i class="fas fa-download"></i> Open Document</a></div>`;
+            }
+
+            document.getElementById('detailContent').innerHTML = `
+                <div class="detail-media-container">
+                    ${mediaPreview}
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                    <div>
+                        <h2 style="font-size: 1.5rem; color: var(--text-main);">${memory.title}</h2>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">
+                            <i class="far fa-calendar-alt"></i> ${memory.display_date} • <i class="fas fa-folder"></i> ${memory.category} • <i class="fas fa-hdd"></i> ${memory.formatted_size}
+                        </p>
+                    </div>
+                    <button class="fav-btn ${memory.is_favorite ? 'active' : ''}" onclick="toggleFavorite('${memory.id}'); this.classList.toggle('active');" style="position: static;" title="Favorite">
+                        <i class="fas fa-star"></i>
+                    </button>
+                </div>
+
+                <div class="card-tags" style="margin-bottom: 16px;">
+                    ${memory.tags.map(t => `<span class="tag-pill">#${t}</span>`).join('')}
+                </div>
+
+                <div class="notes-quote-box">
+                    <h5 style="color: var(--primary-light); margin-bottom: 4px;"><i class="fas fa-heart"></i> Emotional Notes & Story</h5>
+                    <p>${memory.notes || 'No notes added for this memory yet.'}</p>
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-glass);">
+                    <a href="/static/uploads/${memory.filename}" download="${memory.original_filename}" class="btn btn-outline"><i class="fas fa-download"></i> Download</a>
+                    <button class="btn btn-outline" onclick="shareMemory('${memory.id}')"><i class="fas fa-share-nodes"></i> Share</button>
+                    <button class="btn btn-outline" onclick="openEditModal('${memory.id}')"><i class="fas fa-edit"></i> Edit</button>
+                    <button class="btn btn-danger" onclick="trashMemory('${memory.id}')"><i class="fas fa-trash-alt"></i> Delete</button>
+                </div>
+            `;
+
+            document.getElementById('detailModal').classList.add('show');
+        }
+
+        function openEditModal(memoryId) {
+            const memory = AppState.memories.find(m => m.id === memoryId);
+            if (!memory) return;
+
+            closeModals();
+            document.getElementById('editMemoryId').value = memory.id;
+            document.getElementById('editTitle').value = memory.title;
+            document.getElementById('editCategory').value = memory.category;
+            document.getElementById('editTags').value = memory.tags.join(', ');
+            document.getElementById('editNotes').value = memory.notes;
+
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        // View Navigation Switcher
+        function switchView(viewName) {
+            AppState.activeView = viewName;
+
+            // Update Nav Links
+            document.querySelectorAll('.nav-item a, .sidebar-menu a').forEach(a => {
+                if (a.getAttribute('data-view') === viewName) {
+                    a.classList.add('active');
                 } else {
-                    header.classList.remove('scrolled');
+                    a.classList.remove('active');
                 }
             });
 
-            // Initialize the application
-            loadMemories();
-            setupEventListeners();
-        });
+            // Hide/Show Panels
+            document.querySelectorAll('.view-panel').forEach(p => p.style.display = 'none');
+            const targetPanel = document.getElementById(`${viewName}View`);
+            if (targetPanel) targetPanel.style.display = 'block';
 
-        // DOM Elements
-        const uploadArea = document.getElementById('uploadArea');
-        const fileInput = document.getElementById('fileInput');
-        const uploadForm = document.getElementById('uploadForm');
-        const galleryContainer = document.getElementById('galleryContainer');
-        const memoryModal = document.getElementById('memoryModal');
-        const closeModal = document.getElementById('closeModal');
-        const memoryDetail = document.getElementById('memoryDetail');
-        const searchInput = document.getElementById('searchInput');
-        const searchBtn = document.getElementById('searchBtn');
-        const loadingIndicator = document.getElementById('loadingIndicator');
-        const analyticsContainer = document.getElementById('analyticsContainer');
-        const timelineContainer = document.getElementById('timelineContainer');
-        
-        // View elements
-        const uploadSection = document.getElementById('uploadSection');
-        const gallerySection = document.getElementById('gallerySection');
-        const analyticsSection = document.getElementById('analyticsSection');
-        const timelineSection = document.getElementById('timelineSection');
-        const contentTitle = document.getElementById('contentTitle');
-        
-        // Navigation
-        const navLinks = document.querySelectorAll('.nav-links a, .sidebar-menu a');
-        
-        // Current state
-        let currentView = 'dashboard';
-        let memories = [];
-        let selectedFile = null;
+            // Show/Hide Hero & Search bar appropriately
+            document.getElementById('heroBanner').style.display = viewName === 'dashboard' ? 'block' : 'none';
+            document.getElementById('filterSearchBar').style.display = (viewName === 'gallery' || viewName === 'favorites') ? 'flex' : 'none';
 
-        // Authentication functionality
-        const authModal = document.getElementById('authModal');
-        const closeAuthModal = document.getElementById('closeAuthModal');
-        const authTabs = document.querySelectorAll('.auth-tab');
-        const authForms = document.querySelectorAll('.auth-form');
-        const loginForm = document.getElementById('loginForm');
-        const registerForm = document.getElementById('registerForm');
+            // View Titles
+            const titles = {
+                dashboard: { title: 'Dashboard Overview', sub: 'Welcome back to your personal memory vault' },
+                gallery: { title: 'Memory Gallery', sub: 'Browse and search your full collection of moments' },
+                timeline: { title: 'Chronological Timeline', sub: 'Relive your journey step-by-step through time' },
+                analytics: { title: 'Vault Analytics', sub: 'Storage consumption and file breakdown metrics' },
+                tags: { title: 'Tags & Topics Explorer', sub: 'Explore memories categorized by keywords and topics' },
+                favorites: { title: 'Starred Favorites', sub: 'Your most cherished and precious memories' },
+                trash: { title: 'Trash Bin', sub: 'Safely recover or permanently delete discarded items' },
+                settings: { title: 'Settings & Appearance', sub: 'Customize themes, credentials, and profile settings' }
+            };
 
+            const info = titles[viewName] || { title: 'My Memories', sub: 'Your memory vault' };
+            document.getElementById('viewTitle').textContent = info.title;
+            document.getElementById('viewSubtitle').textContent = info.sub;
+
+            // Trigger specific view renders
+            if (viewName === 'tags') loadTagsCloud();
+            if (viewName === 'trash') renderTrash();
+            if (viewName === 'gallery' || viewName === 'favorites') renderMemories();
+        }
+
+        function switchAuthTab(tab) {
+            if (tab === 'login') {
+                document.getElementById('tabLoginBtn').classList.add('active');
+                document.getElementById('tabRegisterBtn').classList.remove('active');
+                document.getElementById('loginForm').style.display = 'block';
+                document.getElementById('registerForm').style.display = 'none';
+            } else {
+                document.getElementById('tabLoginBtn').classList.remove('active');
+                document.getElementById('tabRegisterBtn').classList.add('active');
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('registerForm').style.display = 'block';
+            }
+        }
+
+        // Event Listeners Setup
         function setupEventListeners() {
-            // Upload area click
-            uploadArea.addEventListener('click', () => {
-                fileInput.click();
+            // Dropdown Menu Toggle
+            const userPill = document.getElementById('userPill');
+            const userDropdown = document.getElementById('userDropdown');
+            userPill.addEventListener('click', (e) => {
+                e.stopPropagation();
+                userDropdown.classList.toggle('show');
             });
+            window.addEventListener('click', () => userDropdown.classList.remove('show'));
 
-            // File input change
-            fileInput.addEventListener('change', (e) => {
-                if (e.target.files.length > 0) {
-                    selectedFile = e.target.files[0];
-                    // Auto-fill title with filename
-                    const title = selectedFile.name.split('.')[0].replace(/[^a-zA-Z0-9 ]/g, ' ');
-                    document.getElementById('memoryTitle').value = title;
-                    
-                    // Show preview if it's an image
-                    if (selectedFile.type.startsWith('image/')) {
-                        const reader = new FileReader();
-                        reader.onload = function(e) {
-                            uploadArea.innerHTML = `
-                                <div class="file-preview" style="background-image: url('${e.target.result}')"></div>
-                                <p>Click to change file</p>
-                            `;
-                        };
-                        reader.readAsDataURL(selectedFile);
-                    }
-                }
-            });
-
-            // Form submission
-            uploadForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                uploadMemory();
-            });
-
-            // Search functionality
-            searchBtn.addEventListener('click', searchMemories);
-            searchInput.addEventListener('keyup', (e) => {
-                if (e.key === 'Enter') {
-                    searchMemories();
-                }
-            });
-
-            // Modal close
-            closeModal.addEventListener('click', () => {
-                memoryModal.style.display = 'none';
-            });
-
-            // Navigation
-            navLinks.forEach(link => {
+            // Nav links click
+            document.querySelectorAll('[data-view]').forEach(link => {
                 link.addEventListener('click', (e) => {
                     e.preventDefault();
-                    const view = link.getAttribute('data-view');
-                    if (view) {
-                        switchView(view);
-                    }
+                    switchView(link.getAttribute('data-view'));
                 });
             });
 
-            // Start upload button
-            document.getElementById('startUpload').addEventListener('click', () => {
-                switchView('dashboard');
-                uploadArea.scrollIntoView({ behavior: 'smooth' });
-            });
-
-            // Auth modal functionality
-            document.getElementById('signInBtn').addEventListener('click', () => {
-                authModal.style.display = 'flex';
+            // Auth Modals trigger
+            document.getElementById('signInNavBtn').addEventListener('click', () => {
                 switchAuthTab('login');
+                document.getElementById('authModal').classList.add('show');
             });
-
-            document.getElementById('signUpBtn').addEventListener('click', () => {
-                authModal.style.display = 'flex';
+            document.getElementById('signUpNavBtn').addEventListener('click', () => {
                 switchAuthTab('register');
+                document.getElementById('authModal').classList.add('show');
             });
 
-            closeAuthModal.addEventListener('click', () => {
-                authModal.style.display = 'none';
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', async () => {
+                try {
+                    await fetch('/logout');
+                    showToast('Logged out successfully', 'info');
+                    setTimeout(() => location.reload(), 500);
+                } catch (err) {
+                    location.reload();
+                }
             });
 
-            authTabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    const tabName = tab.getAttribute('data-tab');
-                    switchAuthTab(tabName);
-                });
-            });
-
-            // Handle login
-            loginForm.addEventListener('submit', async (e) => {
+            // Login Form
+            document.getElementById('loginForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const username = document.getElementById('loginUsername').value;
                 const password = document.getElementById('loginPassword').value;
 
                 try {
-                    const response = await fetch('/login', {
+                    const res = await fetch('/login', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ username, password })
                     });
-                    const data = await response.json();
-                    
+                    const data = await res.json();
                     if (data.success) {
-                        authModal.style.display = 'none';
-                        alert('Login successful!');
-                        location.reload();
+                        showToast('Welcome back! Login successful', 'success');
+                        closeModals();
+                        await checkAuthStatus();
                     } else {
-                        alert('Login failed: ' + data.message);
+                        showToast(data.message || 'Invalid credentials', 'error');
                     }
-                } catch (error) {
-                    alert('Login error: ' + error.message);
+                } catch (err) {
+                    showToast('Login request failed', 'error');
                 }
             });
 
-            // Handle registration
-            registerForm.addEventListener('submit', async (e) => {
+            // Register Form
+            document.getElementById('registerForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const username = document.getElementById('registerUsername').value;
-                const email = document.getElementById('registerEmail').value;
-                const password = document.getElementById('registerPassword').value;
+                const username = document.getElementById('regUsername').value;
+                const email = document.getElementById('regEmail').value;
+                const password = document.getElementById('regPassword').value;
 
                 try {
-                    const response = await fetch('/register', {
+                    const res = await fetch('/register', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ username, email, password })
                     });
-                    const data = await response.json();
-                    
+                    const data = await res.json();
                     if (data.success) {
-                        alert('Registration successful! Please login.');
+                        showToast(data.message, 'success');
                         switchAuthTab('login');
+                        document.getElementById('loginUsername').value = username;
                     } else {
-                        alert('Registration failed: ' + data.message);
+                        showToast(data.message, 'error');
                     }
-                } catch (error) {
-                    alert('Registration error: ' + error.message);
+                } catch (err) {
+                    showToast('Registration request failed', 'error');
                 }
             });
 
-            // Close modal when clicking outside
-            window.addEventListener('click', (e) => {
-                if (e.target === memoryModal) {
-                    memoryModal.style.display = 'none';
-                }
-                if (e.target === authModal) {
-                    authModal.style.display = 'none';
-                }
+            // File Dropzone Setup
+            const dropzone = document.getElementById('dropzoneArea');
+            const filePicker = document.getElementById('filePicker');
+
+            dropzone.addEventListener('click', () => filePicker.click());
+            dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropzone.classList.add('dragover');
             });
-        }
-
-        function switchAuthTab(tabName) {
-            authTabs.forEach(tab => tab.classList.remove('active'));
-            authForms.forEach(form => form.classList.remove('active'));
-            
-            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
-            document.getElementById(`${tabName}Form`).classList.add('active');
-        }
-
-        function switchView(view) {
-            currentView = view;
-            
-            // Update active nav links
-            navLinks.forEach(link => {
-                if (link.getAttribute('data-view') === view) {
-                    link.classList.add('active');
-                } else {
-                    link.classList.remove('active');
+            dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    handleFileSelected(e.dataTransfer.files[0]);
                 }
             });
-            
-            // Show/hide sections based on view
-            uploadSection.style.display = view === 'dashboard' ? 'block' : 'none';
-            gallerySection.style.display = (view === 'dashboard' || view === 'gallery') ? 'block' : 'none';
-            analyticsSection.style.display = view === 'analytics' ? 'block' : 'none';
-            timelineSection.style.display = view === 'timeline' ? 'block' : 'none';
-            
-            // Update content title
-            const titles = {
-                'dashboard': 'My Memories',
-                'gallery': 'Memory Gallery',
-                'timeline': 'Memory Timeline',
-                'analytics': 'Storage Analytics',
-                'tags': 'Tags & Categories',
-                'favorites': 'Favorite Memories',
-                'trash': 'Deleted Memories',
-                'settings': 'Settings'
-            };
-            contentTitle.textContent = titles[view] || 'My Memories';
-            
-            // Load specific data for view
-            if (view === 'analytics') {
-                loadAnalytics();
-            } else if (view === 'timeline') {
-                loadTimeline();
-            }
-        }
 
-        function showLoading() {
-            loadingIndicator.style.display = 'flex';
-        }
-
-        function hideLoading() {
-            loadingIndicator.style.display = 'none';
-        }
-
-        function loadMemories() {
-            showLoading();
-            fetch('/api/memories')
-                .then(response => response.json())
-                .then(data => {
-                    memories = data;
-                    renderGallery();
-                    hideLoading();
-                })
-                .catch(error => {
-                    console.error('Error loading memories:', error);
-                    hideLoading();
-                });
-        }
-
-        function renderGallery() {
-            if (memories.length === 0) {
-                galleryContainer.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-cloud-upload-alt"></i>
-                        <h3>No memories yet</h3>
-                        <p>Your memory vault is waiting to be filled with precious moments</p>
-                        <button class="btn btn-primary" onclick="switchView('dashboard')">Upload Your First Memory</button>
-                    </div>
-                `;
-                return;
-            }
-
-            galleryContainer.innerHTML = memories.map(memory => `
-                <div class="memory-card" data-id="${memory.id}">
-                    <div class="memory-media">
-                        ${memory.file_type === 'image' ? 
-                            `<img src="/static/uploads/${memory.filename}" alt="${memory.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                             <i class="fas ${memory.file_icon}" style="display: none;"></i>` :
-                            `<i class="fas ${memory.file_icon}"></i>`
-                        }
-                    </div>
-                    <div class="memory-info">
-                        <div class="memory-title">${memory.title}</div>
-                        <div class="memory-meta">
-                            <span><i class="far fa-calendar"></i> ${memory.display_date}</span>
-                            <span><i class="fas fa-${memory.file_icon.replace('fa-', '')}"></i> ${memory.category}</span>
-                        </div>
-                        <div class="memory-tags">
-                            ${memory.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-
-            // Add click events to memory cards
-            document.querySelectorAll('.memory-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    const memoryId = card.getAttribute('data-id');
-                    showMemoryDetail(memoryId);
-                });
-            });
-        }
-
-        function showMemoryDetail(memoryId) {
-            const memory = memories.find(m => m.id === memoryId);
-            if (!memory) return;
-
-            let mediaContent = '';
-            if (memory.file_type === 'image') {
-                mediaContent = `<img src="/static/uploads/${memory.filename}" alt="${memory.title}">`;
-            } else {
-                mediaContent = `<i class="fas ${memory.file_icon}" style="font-size: 6rem;"></i>`;
-            }
-
-            memoryDetail.innerHTML = `
-                <div class="memory-detail-media">
-                    ${mediaContent}
-                </div>
-                <div class="memory-detail-info">
-                    <h3>${memory.title}</h3>
-                    <div class="memory-detail-meta">
-                        <div><i class="far fa-calendar"></i> ${memory.display_date}</div>
-                        <div><i class="fas fa-tag"></i> ${memory.category}</div>
-                        <div><i class="fas fa-hdd"></i> ${memory.formatted_size}</div>
-                    </div>
-                    <div class="memory-tags">
-                        ${memory.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
-                    </div>
-                    <div class="memory-detail-notes">
-                        <h4>Emotional Notes</h4>
-                        <p>${memory.notes || 'No notes added for this memory. Add your thoughts and feelings to make this memory even more special.'}</p>
-                    </div>
-                    <div style="margin-top: 30px; display: flex; gap: 15px;">
-                        <button class="btn btn-primary"><i class="fas fa-edit"></i> Edit</button>
-                        <button class="btn btn-outline"><i class="fas fa-share"></i> Share</button>
-                        <button class="btn btn-danger" onclick="deleteMemory('${memory.id}')"><i class="fas fa-trash"></i> Delete</button>
-                    </div>
-                </div>
-            `;
-
-            memoryModal.style.display = 'flex';
-        }
-
-        function uploadMemory() {
-            if (!selectedFile) {
-                alert('Please select a file to upload');
-                return;
-            }
-
-            const formData = new FormData();
-            formData.append('file', selectedFile);
-            formData.append('title', document.getElementById('memoryTitle').value);
-            formData.append('category', document.getElementById('memoryCategory').value);
-            formData.append('tags', document.getElementById('memoryTags').value);
-            formData.append('notes', document.getElementById('memoryNotes').value);
-
-            showLoading();
-            
-            fetch('/api/memories', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.error) {
-                    alert('Error: ' + data.error);
-                } else {
-                    // Reset form
-                    uploadForm.reset();
-                    uploadArea.innerHTML = `
-                        <i class="fas fa-cloud-upload-alt"></i>
-                        <p>Drag & drop files here or click to browse</p>
-                        <p class="small">Supports: JPG, PNG, MP4, PDF, MP3 (Max: 50MB)</p>
-                    `;
-                    selectedFile = null;
-                    
-                    // Reload memories
-                    loadMemories();
-                    alert('Memory uploaded successfully!');
+            filePicker.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileSelected(e.target.files[0]);
                 }
-                hideLoading();
-            })
-            .catch(error => {
-                console.error('Error uploading memory:', error);
-                alert('Error uploading memory');
-                hideLoading();
             });
-        }
 
-        function deleteMemory(memoryId) {
-            if (!confirm('Are you sure you want to delete this memory? This action cannot be undone.')) {
-                return;
-            }
-
-            showLoading();
-            
-            fetch(`/api/memories/${memoryId}`, {
-                method: 'DELETE'
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.error) {
-                    alert('Error: ' + data.error);
-                } else {
-                    memoryModal.style.display = 'none';
-                    loadMemories();
+            function handleFileSelected(file) {
+                AppState.selectedFile = file;
+                document.getElementById('dropzoneText').innerHTML = `<strong>Selected:</strong> ${file.name} (${Math.round(file.size / 1024)} KB)`;
+                if (!document.getElementById('memoryTitle').value) {
+                    document.getElementById('memoryTitle').value = file.name.rsplit ? file.name.rsplit('.')[0] : file.name.split('.')[0].replace(/[-_]/g, ' ');
                 }
-                hideLoading();
-            })
-            .catch(error => {
-                console.error('Error deleting memory:', error);
-                alert('Error deleting memory');
-                hideLoading();
+            }
+
+            // Upload Form Submit
+            document.getElementById('uploadMemoryForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!AppState.currentUser) {
+                    showToast('Please sign in to upload memories', 'error');
+                    document.getElementById('authModal').classList.add('show');
+                    return;
+                }
+                if (!AppState.selectedFile) {
+                    showToast('Please select a file to upload', 'error');
+                    return;
+                }
+
+                const submitBtn = document.getElementById('uploadSubmitBtn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+
+                const formData = new FormData();
+                formData.append('file', AppState.selectedFile);
+                formData.append('title', document.getElementById('memoryTitle').value);
+                formData.append('category', document.getElementById('memoryCategory').value);
+                formData.append('tags', document.getElementById('memoryTags').value);
+                formData.append('notes', document.getElementById('memoryNotes').value);
+
+                try {
+                    const res = await fetch('/api/memories', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const data = await res.json();
+                    if (res.ok && !data.error) {
+                        showToast('Memory securely preserved in vault! 🎉', 'success');
+                        document.getElementById('uploadMemoryForm').reset();
+                        document.getElementById('dropzoneText').textContent = 'Drag & drop files here, or click to browse';
+                        AppState.selectedFile = null;
+                        await loadAllVaultData();
+                    } else {
+                        showToast(data.error || 'Upload failed', 'error');
+                    }
+                } catch (err) {
+                    showToast('Upload error occurred', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-plus-circle"></i> Save to Memory Vault';
+                }
             });
-        }
 
-        function searchMemories() {
-            const query = searchInput.value.trim();
-            if (!query) {
-                loadMemories();
-                return;
-            }
+            // Edit Memory Form Submit
+            document.getElementById('editMemoryForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const memId = document.getElementById('editMemoryId').value;
+                const payload = {
+                    title: document.getElementById('editTitle').value,
+                    category: document.getElementById('editCategory').value,
+                    tags: document.getElementById('editTags').value,
+                    notes: document.getElementById('editNotes').value
+                };
 
-            showLoading();
-            
-            fetch(`/api/memories/search?q=${encodeURIComponent(query)}`)
-                .then(response => response.json())
-                .then(data => {
-                    memories = data;
-                    renderGallery();
-                    hideLoading();
-                })
-                .catch(error => {
-                    console.error('Error searching memories:', error);
-                    hideLoading();
-                });
-        }
+                try {
+                    const res = await fetch(`/api/memories/${memId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        showToast('Memory updated successfully!', 'success');
+                        closeModals();
+                        await loadAllVaultData();
+                    } else {
+                        showToast(data.error || 'Failed to update', 'error');
+                    }
+                } catch (err) {
+                    showToast('Error editing memory', 'error');
+                }
+            });
 
-        function loadAnalytics() {
-            showLoading();
-            
-            fetch('/api/analytics')
-                .then(response => response.json())
-                .then(data => {
-                    analyticsContainer.innerHTML = `
-                        <div class="stat-card">
-                            <div class="stat-value">${data.total_files}</div>
-                            <div class="stat-label">Total Memories</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-value">${data.formatted_size}</div>
-                            <div class="stat-label">Storage Used</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-value">${data.type_breakdown.image || 0}</div>
-                            <div class="stat-label">Photos</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-value">${data.type_breakdown.video || 0}</div>
-                            <div class="stat-label">Videos</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-value">${data.type_breakdown.audio || 0}</div>
-                            <div class="stat-label">Audio Files</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-value">${data.type_breakdown.document || 0}</div>
-                            <div class="stat-label">Documents</div>
-                        </div>
-                    `;
-                    hideLoading();
-                })
-                .catch(error => {
-                    console.error('Error loading analytics:', error);
-                    hideLoading();
-                });
-        }
+            // Change Password Form Submit
+            document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const current_password = document.getElementById('currentPasswordInput').value;
+                const new_password = document.getElementById('newPasswordInput').value;
 
-        function loadTimeline() {
-            // Sort memories by date (newest first)
-            const sortedMemories = [...memories].sort((a, b) => 
-                new Date(b.upload_date) - new Date(a.upload_date)
-            );
+                try {
+                    const res = await fetch('/api/user/password', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ current_password, new_password })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        showToast(data.message, 'success');
+                        document.getElementById('changePasswordForm').reset();
+                    } else {
+                        showToast(data.message, 'error');
+                    }
+                } catch (err) {
+                    showToast('Error updating password', 'error');
+                }
+            });
 
-            if (sortedMemories.length === 0) {
-                timelineContainer.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-history"></i>
-                        <h3>No timeline yet</h3>
-                        <p>Start uploading memories to build your beautiful timeline</p>
-                    </div>
-                `;
-                return;
-            }
+            // Empty Trash Button
+            document.getElementById('emptyTrashBtn').addEventListener('click', async () => {
+                if (AppState.trashedMemories.length === 0) return showToast('Trash is already empty', 'info');
+                if (!confirm('Are you sure you want to empty the trash bin? All trashed items will be deleted forever.')) return;
 
-            timelineContainer.innerHTML = sortedMemories.map(memory => `
-                <div class="timeline-item">
-                    <div class="timeline-date">${memory.display_date}</div>
-                    <div class="timeline-content">
-                        <h4>${memory.title}</h4>
-                        <p>Added ${memory.file_type} to ${memory.category} collection</p>
-                        ${memory.tags.length > 0 ? `<p>Tags: ${memory.tags.join(', ')}</p>` : ''}
-                    </div>
-                </div>
-            `).join('');
+                try {
+                    const res = await fetch('/api/memories/trash/empty', { method: 'DELETE' });
+                    const data = await res.json();
+                    if (data.success) {
+                        showToast('Trash bin emptied', 'success');
+                        await loadAllVaultData();
+                    }
+                } catch (err) {
+                    showToast('Error emptying trash', 'error');
+                }
+            });
+
+            // Search and Filters
+            document.getElementById('searchInput').addEventListener('input', renderMemories);
+            document.getElementById('typeFilter').addEventListener('change', renderMemories);
+            document.getElementById('sortFilter').addEventListener('change', renderMemories);
         }
     </script>
 </body>

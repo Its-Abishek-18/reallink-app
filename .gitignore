@@ -1,7 +1,10 @@
 __pycache__/
 *.pyc
 .env
+.venv/
 venv/
 instance/
 .DS_Store
 *.db
+static/uploads/*
+!static/uploads/.gitkeep
